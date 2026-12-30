@@ -11,12 +11,12 @@ const scriptURL = 'https://script.google.com/macros/s/AKfycbyq0a5uoGHu6OAldX7tZp
 // KONFIGURASI MEMBER & HARGA (Lineup Baru: Format 3-3)
 // =================================================================================
 const catalog = [
-    { id: 'devi', name: 'Devi', price: 30000, img: 'img/devi.jpg' },
-    { id: 'caca', name: 'Caca', price: 30000, img: 'img/caca.jpg' },
-    { id: 'tiara', name: 'Tiara', price: 30000, img: 'img/tiara.jpg' },
-    { id: 'cassie', name: 'Cassie', price: 30000, img: 'img/cassie.jpg' },
-    { id: 'jessie', name: 'Jessie', price: 30000, img: 'img/jessie.jpg' }, // Member Baru
-    { id: 'allmember', name: 'All Member', price: 40000, img: 'img/group.jpg' } // Ubah nama file jika perlu
+    { id: 'devi', name: 'Devi', price: 35000, img: 'img/devi.jpg' },
+    { id: 'caca', name: 'Caca', price: 35000, img: 'img/caca.jpg' },
+    { id: 'tiara', name: 'Tiara', price: 35000, img: 'img/tiara.jpg' },
+    { id: 'cassie', name: 'Cassie', price: 35000, img: 'img/cassie.jpg' },
+    { id: 'jessie', name: 'Jessie', price: 35000, img: 'img/jessie.jpg' }, // Member Baru
+    { id: 'allmember', name: 'All Member', price: 45000, img: 'img/group.jpg' } // Ubah nama file jika perlu
 ];
 
 let cart = {};
