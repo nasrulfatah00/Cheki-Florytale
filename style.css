@@ -198,3 +198,57 @@ input[type="radio"]:checked + .pay-btn {
     /* Di HP otomatis menyesuaikan menjadi 2 kolom (3 baris) */
     .member-grid { grid-template-columns: repeat(2, 1fr); }
 }
+
+/* =====================================================================
+   BADGE STOCK CHEKI (DI SEBELAH KIRI EVENT AKTIF)
+   ===================================================================== */
+.header-right-group {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.stock-badge {
+    background-color: var(--primary-light);
+    border: 2px solid var(--primary);
+    border-radius: 10px;
+    padding: 6px 14px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.stock-badge small {
+    font-size: 11px;
+    color: #666;
+}
+
+.stock-badge strong {
+    font-size: 20px;
+    color: var(--primary);
+    line-height: 1.1;
+}
+
+/* Warna merah otomatis saat stok menipis (<= 5) atau habis */
+.stock-badge.low-stock {
+    background-color: #ffe5e5;
+    border-color: #e74c3c;
+}
+
+.stock-badge.low-stock strong {
+    color: #e74c3c;
+}
+
+/* Responsif di layar HP agar header tidak sesak */
+@media (max-width: 600px) {
+    .header-kasir {
+        flex-direction: column;
+        gap: 12px;
+        text-align: center;
+    }
+    .header-right-group {
+        width: 100%;
+        justify-content: space-between;
+    }
+}
