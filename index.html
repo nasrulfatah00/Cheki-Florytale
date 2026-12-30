@@ -40,7 +40,12 @@
             
             <form class="setup-form" onsubmit="event.preventDefault(); startEvent();">
                 <label for="input-event" class="ft-label">Nama Event:</label>
-                <input type="text" id="input-event" placeholder="Contoh: Comic Paradise Jogja" class="ft-input">
+                <input type="text" id="input-event" placeholder="Contoh: Comic Paradise Jogja" class="ft-input" required>
+                
+                <!-- TAMBAHAN INPUT STOCK CHEKI -->
+                <label for="input-stock" class="ft-label" style="display: block;">Stock Cheki:</label>
+                <input type="number" id="input-stock" placeholder="Contoh: 50" min="1" class="ft-input" required>
+                
                 <button type="submit" class="btn-utama ft-btn-pink">Mulai Sesi Kasir</button>
             </form>
         </div>
@@ -52,14 +57,15 @@
                     <img src="img/ft-logo.png" alt="Logo Florytale" class="ft-logo-casher">
                     <h2 class="ft-title ft-title-casher">Cheki Order</h2>
                 </div>
-                <div class="header-event-info">
-                    <span class="event-badge">
-                        <small>Event Aktif:</small><br>
-                        <strong id="display-event"></strong>
-                    </span>
-                    <div style="margin-top: 5px;">
-                        <button class="btn-reset" onclick="resetEvent()">Ganti Event</button>
-                        <button class="btn-reset" onclick="logoutKasir()" style="border-color: #999; color: #999; margin-left: 5px;">Logout</button>
+                    <div class="header-event-info">
+                        <span class="event-badge">
+                            <small>Event Aktif:</small><br>
+                            <strong id="display-event"></strong>
+                        </span>
+                        <div style="margin-top: 5px;">
+                            <button class="btn-reset" onclick="resetEvent()">Ganti Event</button>
+                            <button class="btn-reset" onclick="logoutKasir()" style="border-color: #999; color: #999; margin-left: 5px;">Logout</button>
+                        </div>
                     </div>
                 </div>
             </div>
