@@ -20,8 +20,32 @@ const catalog = [
 ];
 
 let cart = {};
+let currentStock = parseInt(localStorage.getItem('activeStock')) || 0;
 
 const formatRp = (num) => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(num);
+
+// Helper: Hitung total lembar cheki yang sedang ada di keranjang
+function getTotalQtyInCart() {
+    let totalQty = 0;
+    catalog.forEach(item => {
+        totalQty += (cart[item.id] || 0);
+    });
+    return totalQty;
+}
+
+// Helper: Perbarui tampilan angka sisa stok & warna peringatan
+function updateStockDisplay() {
+    const stockEl = document.getElementById('display-stock');
+    const badgeEl = document.getElementById('stock-badge');
+    if (stockEl) stockEl.innerText = currentStock;
+    if (badgeEl) {
+        if (currentStock <= 5) {
+            badgeEl.classList.add('low-stock');
+        } else {
+            badgeEl.classList.remove('low-stock');
+        }
+    }
+}
 
 // Generate Card Member dengan Fredoka Font
 const container = document.getElementById('member-container');
@@ -45,6 +69,19 @@ catalog.forEach(item => {
 
 // === LOGIKA KASIR ===
 function updateQty(id, change) {
+    // Cek stok saat kasir menekan tombol (+)
+    if (change > 0) {
+        const currentCartQty = getTotalQtyInCart();
+        if (currentStock <= 0) {
+            alert("Stock Cheki sudah HABIS! Tidak dapat menerima order lagi.");
+            return;
+        }
+        if (currentCartQty + change > currentStock) {
+            alert(`Stock tidak cukup! Sisa stock saat ini: ${currentStock} lembar.`);
+            return;
+        }
+    }
+
     if (cart[id] + change >= 0) {
         cart[id] += change;
         document.getElementById(`qty-${id}`).innerText = cart[id];
@@ -136,29 +173,41 @@ function logoutKasir() {
     if (confirm("Yakin ingin keluar (logout) dari sistem kasir?")) {
         localStorage.removeItem('isLoggedIn');
         localStorage.removeItem('activeEvent');
+        localStorage.removeItem('activeStock');
         location.reload(); // Refresh akan mengembalikan ke layar login
     }
 }
 
 function startEvent() {
-    const eventName = document.getElementById('input-event').value;
-    if (eventName) {
-        localStorage.setItem('activeEvent', eventName);
-        showCashier(eventName);
-    } else {
+    const eventName = document.getElementById('input-event').value.trim();
+    const stockInput = parseInt(document.getElementById('input-stock').value);
+
+    if (!eventName) {
         alert("Nama event tidak boleh kosong!");
+        return;
     }
+    if (isNaN(stockInput) || stockInput < 1) {
+        alert("Stock cheki harus diisi angka minimal 1!");
+        return;
+    }
+
+    currentStock = stockInput;
+    localStorage.setItem('activeEvent', eventName);
+    localStorage.setItem('activeStock', currentStock);
+    showCashier(eventName);
 }
 
 function showCashier(name) {
     document.getElementById('display-event').innerText = name;
+    updateStockDisplay();
     document.getElementById('setup-screen').style.display = 'none';
     document.getElementById('cashier-screen').style.display = 'block';
 }
 
 function resetEvent() {
-    if (confirm("Ganti sesi event? Data event saat ini akan ditutup dari layar kasir.")) {
+    if (confirm("Ganti sesi event? Data event & sisa stock saat ini akan direset dari layar kasir.")) {
         localStorage.removeItem('activeEvent');
+        localStorage.removeItem('activeStock');
         location.reload(); 
     }
 }
@@ -167,7 +216,12 @@ function resetEvent() {
 document.getElementById('form-transaksi').addEventListener('submit', e => {
     e.preventDefault();
     const total = parseInt(e.target.dataset.total) || 0;
+    const totalQtyOrdered = getTotalQtyInCart();
+
     if (total == 0) return alert("Pilih minimal 1 member!");
+    if (totalQtyOrdered > currentStock) {
+        return alert(`Stock tidak cukup! Sisa stock: ${currentStock} lembar.`);
+    }
 
     const btn = document.getElementById('btn-submit');
     btn.innerText = "Mengirim...";
@@ -185,6 +239,11 @@ document.getElementById('form-transaksi').addEventListener('submit', e => {
 
     fetch(scriptURL, { method: 'POST', body: formData })
     .then(response => {
+        // Kurangi stock otomatis setelah order berhasil
+        currentStock = Math.max(0, currentStock - totalQtyOrdered);
+        localStorage.setItem('activeStock', currentStock);
+        updateStockDisplay();
+
         document.getElementById('form-transaksi').reset();
         catalog.forEach(item => {
             cart[item.id] = 0;
